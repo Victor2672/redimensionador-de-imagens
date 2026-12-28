@@ -1,0 +1,5 @@
+{
+  "name": "redimensionador-de-imagens",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redimensionador de imagens</title>
+  <meta name="description" content="Muda o tamanho de até 20 imagens de uma vez, sem enviar nada para um servidor.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="tool-section">
+    <div class="tool-card">
+      <h1>Redimensionador de imagens</h1>
+      <p class="tool-lead">Suas imagens não saem do navegador.</p>
+
+      <input id="arquivos" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <label class="soltar" id="soltar" for="arquivos">
+        <strong>Escolha as imagens</strong> ou arraste para cá
+        <span>JPG, PNG ou WebP, até 20 por vez</span>
+      </label>
+      <div id="lista"></div>
+
+      <form id="opcoes" hidden>
+        <div class="tool-field">
+          <label for="modo">Mudar por</label>
+          <select id="modo" class="tool-input">
+            <option value="pixels">Pixels</option>
+            <option value="percent">Porcentagem</option>
+            <option value="peso">Tamanho do arquivo</option>
+          </select>
+        </div>
+        <fieldset data-modo="pixels" style="border: 0">
+          <div class="linha">
+            <div class="tool-field"><label for="largura">Largura (px)</label><input id="largura" class="tool-input" type="number" min="1" max="8000"></div>
+            <div class="tool-field"><label for="altura">Altura (px)</label><input id="altura" class="tool-input" type="number" min="1" max="8000"></div>
+          </div>
+          <label class="check"><input id="proporcao" type="checkbox" checked> Manter a proporção</label>
+        </fieldset>
+        <div data-modo="percent" class="tool-field"><label for="percentual">Porcentagem</label><input id="percentual" class="tool-input" type="number" min="1" max="400" value="50"></div>
+        <div data-modo="peso" class="linha">
+          <div class="tool-field"><label for="limite">No máximo</label><input id="limite" class="tool-input" type="number" min="0.1" step="0.1" value="1"></div>
+          <div class="tool-field"><label for="unidade">Unidade</label><select id="unidade" class="tool-input"><option value="1048576">MB</option><option value="1024">KB</option></select></div>
+        </div>
+        <div class="linha">
+          <div class="tool-field">
+            <label for="formato">Salvar como</label>
+            <select id="formato" class="tool-input">
+              <option value="">Igual ao original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option>
+            </select>
+          </div>
+          <div class="tool-field" data-modo="pixels percent">
+            <label for="qualidade">Qualidade: <output id="valorQualidade">90</output>%</label>
+            <input id="qualidade" class="tool-input" type="range" min="40" max="100" value="90">
+          </div>
+        </div>
+        <button class="tool-btn" id="redimensionar">Redimensionar</button>
+      </form>
+      <p id="aviso" role="status"></p>
+    </div>
+  </main>
+  <script src="tamanho.js"></script>
+  <script src="tela.js"></script>
+</body>
+</html>
